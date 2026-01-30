@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <style>
+    input,
+    button {
+      border: none;
+      outline: none;
+    }
+  </style>
+  <body>
+    <div class="flex flex-col h-[80vh] items-center justify-center gap-4">
+      <h1
+        class="text-3xl bg-gradient-to-r from-blue-500 to-red-500 bg-clip-text text-transparent leading-relaxed"
+      >
+        Login
+      </h1>
+      <input
+        class="shadow-lg p-4 placeholder-blue-500"
+        type="text"
+        placeholder="Name"
+      />
+      <input
+        class="shadow-lg p-4 placeholder-blue-500"
+        type="password"
+        placeholder="Password"
+      />
+      <button
+        class="bg-gradient-to-r from-blue-500 to-red-500 bg-clip-text text-transparent p-3 cursor-pointer shadow-lg"
+      >
+        Submit
+      </button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script>
+      let name = document.querySelectorAll("input")[0];
+      let pwd = document.querySelectorAll("input")[1];
+      let btn = document.querySelector("button");
+      btn.addEventListener("click", async () => {
+        name = name.value;
+        pwd = pwd.value;
+        obj = { name, pwd };
+        console.log(obj);
+        let res = await axios.post("/login", obj);
+        console.log(res);
+        if (res.data.success) {
+          window.location.href = "/home";
+          localStorage.setItem("token", res.data.token);
+          alert(res.data.success);
+        } else {
+          alert(res.data.success);
+        }
+      });
+    </script>
+  </body>
+</html>

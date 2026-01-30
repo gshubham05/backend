@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog</title>
+  </head>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav,
+    footer {
+      background-color: blueviolet;
+      color: antiquewhite;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .flex {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem;
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 10px;
+    }
+
+    .x {
+      border: 2px solid black;
+      margin: 5px;
+      padding: 15px;
+      background-color: wheat;
+      width: 50%;
+      text-align: center;
+      border-radius: 5px;
+    }
+
+    footer {
+      border-top-right-radius: 5px;
+      border-end-end-radius: 5px;
+      bottom: 0;
+      position: absolute;
+    }
+  </style>
+
+  <body>
+    <nav>
+      <h1>My Blog</h1>
+      <div class="flex">
+        <a href="#">
+          <p>Home</p>
+        </a>
+        <a href="#">
+          <p>About</p>
+        </a>
+        <a href="#">
+          <p>Contact</p>
+        </a>
+      </div>
+    </nav>
+    <div class="card">
+      <div class="first x">
+        <h2>Blog Post</h2>
+        <p>Content of the blog</p>
+      </div>
+      <div class="second x">
+        <h2>Another Blog Post</h2>
+        <p>Content of the blog</p>
+      </div>
+    </div>
+    <h1 class="h1">logout</h1>
+    <footer>Copyright My Blog</footer>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script>
+      let token = localStorage.getItem("token");
+      let btn = document.querySelector(".h1")
+      console.log(token);
+      async function verify() {
+        await axios.get("/home", {headers:{token}});
+      }
+
+      verify();
+
+      // logout
+      btn.addEventListener("click",()=>{
+        window.location.href="/register"
+        localStorage.removeItem("token")
+
+      })
+    </script>
+  </body>
+</html>
